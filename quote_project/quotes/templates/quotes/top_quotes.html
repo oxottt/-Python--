@@ -1,0 +1,33 @@
+{% extends 'quotes/base.html' %}
+{% load static %}
+
+{% block title %}Топ цитат{% endblock %}
+{% block header %}10 самых популярных цитат{% endblock %}
+
+{% block content %}
+    {% if quotes %}
+        <div class="quotes-list">
+            {% for quote in quotes %}
+                <div class="quote-item">
+                    <blockquote>{{ quote.text }}</blockquote>
+                    <p>— {{ quote.source }}</p>
+                    <div class="quote-stats">
+                        <span class="stat icon-like">Лайков: {{ quote.likes }}</span>
+                        <span class="stat icon-dislike">Дизлайков: {{ quote.dislikes }}</span>
+                        <span class="stat icon-views">Просмотров: {{ quote.views }}</span>
+                        <span class="stat icon-weight">Вес: {{ quote.weight }}</span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>Цитаты пока не добавлены.</p>
+            <a href="{% url 'add_quote' %}" class="btn btn-success">Добавить первую цитату</a>
+        </div>
+    {% endif %}
+    
+    <div class="actions">
+        <a href="{% url 'random_quote' %}" class="btn">На главную</a>
+    </div>
+{% endblock %}

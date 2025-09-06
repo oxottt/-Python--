@@ -1,0 +1,64 @@
+{% extends 'quotes/base.html' %}
+{% load static %}
+
+{% block title %}Добавить цитату{% endblock %}
+{% block header %}Добавить цитату{% endblock %}
+
+{% block content %}
+    <div class="form-container">
+        <form method="post">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+                <div class="message error">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <div class="form-group">
+                <label for="id_source_name">Название источника:</label>
+                <input type="text" name="source_name" id="id_source_name" class="form-control" required 
+                       value="{{ form.source_name.value|default:'' }}" placeholder="Например: Гарри Поттер или Матрица">
+                {% if form.source_name.errors %}
+                    <div class="message error">{{ form.source_name.errors.0 }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_source_type">Тип источника:</label>
+                <select name="source_type" id="id_source_type" class="form-control" required>
+                    <option value="movie" {% if form.source_type.value == 'movie' %}selected{% endif %}>Фильм</option>
+                    <option value="book" {% if form.source_type.value == 'book' %}selected{% endif %}>Книга</option>
+                    <option value="other" {% if form.source_type.value == 'other' or not form.source_type.value %}selected{% endif %}>Другое</option>
+                </select>
+                {% if form.source_type.errors %}
+                    <div class="message error">{{ form.source_type.errors.0 }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_text">Текст цитаты:</label>
+                <textarea name="text" id="id_text" class="form-control" required 
+                          placeholder="Введите текст цитаты">{{ form.text.value|default:'' }}</textarea>
+                {% if form.text.errors %}
+                    <div class="message error">{{ form.text.errors.0 }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_base_weight">Базовый вес:</label>
+                <input type="number" name="base_weight" id="id_base_weight" class="form-control" 
+                       value="{{ form.base_weight.value|default:'1' }}" min="1" required>
+                {% if form.base_weight.errors %}
+                    <div class="message error">{{ form.base_weight.errors.0 }}</div>
+                {% endif %}
+                <div class="form-help">Чем выше вес, тем больше шанс показа цитаты. Вес будет увеличиваться при лайках и уменьшаться при дизлайках.</div>
+            </div>
+            
+            <button type="submit" class="btn btn-success">Добавить цитату</button>
+            <a href="{% url 'random_quote' %}" class="btn btn-secondary">Назад</a>
+        </form>
+    </div>
+{% endblock %}

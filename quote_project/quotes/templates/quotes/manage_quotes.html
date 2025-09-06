@@ -1,0 +1,39 @@
+{% extends 'quotes/base.html' %}
+{% load static %}
+
+{% block title %}Управление цитатами{% endblock %}
+{% block header %}Управление цитатами{% endblock %}
+
+{% block content %}
+    {% if quotes %}
+        <div class="quotes-list">
+            {% for quote in quotes %}
+                <div class="quote-item">
+                    <blockquote>{{ quote.text }}</blockquote>
+                    <p>— {{ quote.source }}</p>
+                    <div class="quote-stats">
+                        <span class="stat icon-like">Лайков: {{ quote.likes }}</span>
+                        <span class="stat icon-dislike">Дизлайков: {{ quote.dislikes }}</span>
+                        <span class="stat icon-views">Просмотров: {{ quote.views }}</span>
+                        <span class="stat icon-weight">Вес: {{ quote.weight }}</span>
+                    </div>
+                    <div class="actions">
+                        <form action="{% url 'delete_quote' quote.id %}" method="post" onsubmit="return confirm('Вы уверены, что хотите удалить эту цитату?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger icon-delete">Удалить</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>Цитаты пока не добавлены.</p>
+            <a href="{% url 'add_quote' %}" class="btn btn-success">Добавить первую цитату</a>
+        </div>
+    {% endif %}
+    
+    <div class="actions">
+        <a href="{% url 'random_quote' %}" class="btn">На главную</a>
+    </div>
+{% endblock %}

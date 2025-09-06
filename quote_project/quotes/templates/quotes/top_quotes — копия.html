@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Топ цитат</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h1 { color: #333; }
+        .quote { 
+            border: 1px solid #ddd; 
+            padding: 15px; 
+            margin: 10px 0; 
+            border-radius: 5px; 
+            background-color: #f9f9f9; 
+        }
+        .quote blockquote { 
+            font-style: italic; 
+            margin: 0 0 10px 0; 
+            padding: 10px; 
+            background-color: #fff; 
+            border-left: 3px solid #4CAF50; 
+        }
+        .quote-info { 
+            color: #666; 
+            font-size: 0.9em; 
+            margin-top: 10px; 
+        }
+        a { 
+            display: inline-block; 
+            margin: 10px 5px; 
+            padding: 10px 15px; 
+            background-color: #4CAF50; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 4px; 
+        }
+        a:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+    <h1>10 самых популярных цитат</h1>
+    
+    <a href="{% url 'random_quote' %}">На главную</a>
+    <a href="{% url 'add_quote' %}">Добавить цитату</a>
+    
+    <div class="quotes-list">
+    {% for quote in quotes %}
+        <div class="quote">
+            <blockquote>{{ quote.text }}</blockquote>
+            <p>— {{ quote.source }}</p>
+            <div class="quote-info">
+                <p>Лайков: {{ quote.likes }}, Дизлайков: {{ quote.dislikes }}, Просмотров: {{ quote.views }}</p>
+                <p>Текущий вес: {{ quote.weight }} (Базовый вес: {{ quote.base_weight }})</p>
+            </div>
+        </div>
+    {% empty %}
+        <p>Цитаты пока не добавлены.</p>
+    {% endfor %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{% extends 'quotes/base.html' %}
+{% load static %}
+
+{% block title %}Случайная цитата{% endblock %}
+{% block header %}Случайная цитата{% endblock %}
+
+{% block content %}
+    {% if quote %}
+        <div class="quote">
+            <blockquote>{{ quote.text }}</blockquote>
+            <p>— {{ quote.source }}</p>
+            
+            <div class="quote-info">
+                <span class="icon-views">Просмотров: {{ quote.views }}</span>
+                <span class="icon-weight">Вес: {{ quote.weight }}</span>
+            </div>
+            
+            <div class="actions">
+                <button class="btn btn-success icon-like" onclick="likeQuote({{ quote.id }})">Лайк ({{ quote.likes }})</button>
+                <button class="btn btn-danger icon-dislike" onclick="dislikeQuote({{ quote.id }})">Дизлайк ({{ quote.dislikes }})</button>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <a href="{% url 'random_quote' %}" class="btn">Следующая цитата</a>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>Цитаты пока не добавлены.</p>
+            <a href="{% url 'add_quote' %}" class="btn btn-success">Добавить первую цитату</a>
+        </div>
+    {% endif %}
+    
+    <script>
+    // Функция для получения CSRF токена из куки
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    
+    function likeQuote(quoteId) {
+        const csrftoken = getCookie('csrftoken');
+        
+        $.ajax({
+            url: `/like/${quoteId}/`,
+            type: 'POST',
+            headers: {'X-CSRFToken': csrftoken},
+            success: function(data) {
+                $('.btn-success').text('Лайк (' + data.likes + ')');
+                $('.btn-danger').text('Дизлайк (' + data.dislikes + ')');
+                
+                setTimeout(function() {
+                    location.reload();
+                }, 1000);
+            },
+            error: function() {
+                alert('Ошибка при отправке лайка');
+            }
+        });
+    }
+    
+    function dislikeQuote(quoteId) {
+        const csrftoken = getCookie('csrftoken');
+        
+        $.ajax({
+            url: `/dislike/${quoteId}/`,
+            type: 'POST',
+            headers: {'X-CSRFToken': csrftoken},
+            success: function(data) {
+                $('.btn-success').text('Лайк (' + data.likes + ')');
+                $('.btn-danger').text('Дизлайк (' + data.dislikes + ')');
+                
+                setTimeout(function() {
+                    location.reload();
+                }, 1000);
+            },
+            error: function() {
+                alert('Ошибка при отправке дизлайка');
+            }
+        });
+    }
+    </script>
+{% endblock %}

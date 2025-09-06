@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Случайные цитаты{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'quotes/style.css' %}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>{% block header %}Случайные цитаты{% endblock %}</h1>
+            <div class="nav">
+                <a href="{% url 'random_quote' %}">Главная</a>
+                <a href="{% url 'add_quote' %}">Добавить цитату</a>
+                <a href="{% url 'top_quotes' %}">Топ цитат</a>
+                <a href="{% url 'manage_quotes' %}">Управление цитатами</a>
+            </div>
+        </header>
+
+        <main>
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li class="message {{ message.tags }}">
+                            {{ message }}
+                            <span class="close" onclick="this.parentElement.style.display='none'">×</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+                
+                <script>
+                    // Автоматическое скрытие сообщений через 5 секунд
+                    setTimeout(function() {
+                        document.querySelectorAll('.message').forEach(function(msg) {
+                            msg.style.display = 'none';
+                        });
+                    }, 5000);
+                </script>
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+</body>
+</html>
